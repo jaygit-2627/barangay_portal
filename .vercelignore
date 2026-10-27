@@ -1,0 +1,15 @@
+.git
+.env
+.env.*
+!.env.example
+*.zip
+*.sql
+*.sql.bak
+sql/
+uploads/valid_ids/*
+uploads/requirements/*
+uploads/announcements/*
+config/mail.example.php
+README.md
+GO_LIVE_CHECKLIST.md
+DEPLOY_VERCEL.md

@@ -1,0 +1,29 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Vercel CLI
+.vercel
+
+# Database exports (can contain real resident data) - never commit these
+*.sql
+*.sql.bak
+
+# Resident uploads from a local XAMPP copy (private IDs!)
+/uploads/valid_ids/*
+!/uploads/valid_ids/.htaccess
+/uploads/requirements/*
+!/uploads/requirements/.gitkeep
+/uploads/announcements/*
+!/uploads/announcements/.gitkeep
+
+# Archives and OS files
+*.zip
+.DS_Store
+Thumbs.db
+
+# These must stay in Git: they only read environment variables, no secrets
+!/config/db.php
+!/config/mail.php
+# vendor/phpmailer is required at runtime - do not ignore it

@@ -1,0 +1,18 @@
+# Defense-in-depth: even though uploads are validated on the way in
+# (see includes/functions.php handle_image_upload), nothing in this
+# folder should ever be executable, and folder contents should not
+# be browsable.
+
+Options -Indexes
+
+<IfModule mod_authz_core.c>
+    <FilesMatch "\.(php|php3|php4|php5|phtml|pl|py|cgi|sh|exe)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+    <FilesMatch "\.(php|php3|php4|php5|phtml|pl|py|cgi|sh|exe)$">
+        Order deny,allow
+        Deny from all
+    </FilesMatch>
+</IfModule>

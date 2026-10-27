@@ -1,0 +1,13 @@
+# Valid ID photos are sensitive personal documents (PII). Unlike
+# announcement photos, these must NEVER be reachable by a direct URL —
+# even a correctly-guessed or leaked filename should not work.
+# The only access paths are admin/view_id.php (admin) and view_id.php (admin/staff
+# for any resident; a resident sees only their own), which check login first.
+
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order deny,allow
+    Deny from all
+</IfModule>

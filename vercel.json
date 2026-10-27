@@ -1,0 +1,22 @@
+{
+  "framework": null,
+  "buildCommand": null,
+  "installCommand": null,
+  "outputDirectory": "public",
+  "functions": {
+    "api/*.php": {
+      "runtime": "vercel-php@0.7.4",
+      "maxDuration": 30
+    }
+  },
+  "routes": [
+    {
+      "src": "^/assets/(.*)$",
+      "headers": { "Cache-Control": "public, max-age=86400" },
+      "continue": true
+    },
+    { "handle": "filesystem" },
+    { "src": "^/favicon\\.ico$", "dest": "/assets/images/logo.png" },
+    { "src": "^/(.*)$", "dest": "/api/index.php?route=$1" }
+  ]
+}

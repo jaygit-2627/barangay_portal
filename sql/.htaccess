@@ -1,0 +1,13 @@
+# This folder contains database schema/seed files, including the default
+# admin account's password hash. It must never be reachable over HTTP.
+
+# Apache 2.4+
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+
+# Apache 2.2 fallback
+<IfModule !mod_authz_core.c>
+    Order deny,allow
+    Deny from all
+</IfModule>
