@@ -162,7 +162,7 @@ include __DIR__ . '/includes/header.php';
           </div>
 
           <div class="col-md-6">
-            <label class="form-label">Email Address <span class="text-muted">(optional)</span></label>
+            <label class="form-label">Email Address </label>
             <input type="email" name="email" class="form-control" value="<?= htmlspecialchars($old['email'] ?? '') ?>">
             <small class="text-muted">Skip this if you don't have one — you can use your mobile number to log in instead.</small>
           </div>
