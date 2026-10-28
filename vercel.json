@@ -9,6 +9,9 @@
       "maxDuration": 30
     }
   },
+  "crons": [
+    { "path": "/api/health.php?check=1", "schedule": "0 2 * * *" }
+  ],
   "routes": [
     {
       "src": "^/assets/(.*)$",
