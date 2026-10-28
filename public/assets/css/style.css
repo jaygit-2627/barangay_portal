@@ -3120,3 +3120,12 @@ footer {
 @media (max-width: 575.98px) {
   .track-steps li { font-size: 0.7rem; }
 }
+
+/* Decorative background shapes must never block clicks on the links/buttons above them
+   (e.g. the "View all services" link in the Services section). No visual change. */
+.news-tile::before,
+.services-home::after,
+.about-panel::after,
+.svc-hero::after {
+  pointer-events: none;
+}
